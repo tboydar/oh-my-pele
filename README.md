@@ -1,5 +1,7 @@
 # oh-my-pele
 
+English | [繁體中文](README.zh-TW.md)
+
 AI-scanned, multi-level architecture diagrams for your codebase, rendered locally with [Pele](https://pele.run/). Compatible with `.omm` ([oh-my-mermaid](https://github.com/oh-my-mermaid/oh-my-mermaid)). Not an official Obsidian project.
 
 > **Project status:** early scaffold. This repository currently contains documentation only; no implementation, package, CLI, or public API has been published yet.
@@ -52,7 +54,8 @@ The tracked repository currently contains only:
 
 ```text
 .
-└── README.md
+├── README.md
+└── README.zh-TW.md
 ```
 
 There are no source, test, example, or configuration directories yet.
