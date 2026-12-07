@@ -1,6 +1,6 @@
 # oh-my-pele
 
-AI-scanned, multi-level architecture diagrams for your codebase, rendered locally with pele. Compatible with `.omm` (oh-my-mermaid). Not an official Obsidian project.
+AI-scanned, multi-level architecture diagrams for your codebase, rendered locally with [Pele](https://pele.run/). Compatible with `.omm` ([oh-my-mermaid](https://github.com/oh-my-mermaid/oh-my-mermaid)). Not an official Obsidian project.
 
 > **Project status:** early scaffold. This repository currently contains documentation only; no implementation, package, CLI, or public API has been published yet.
 
@@ -10,7 +10,7 @@ oh-my-pele is intended to combine AI-assisted codebase architecture scanning wit
 
 - scan a codebase with AI assistance and describe its architecture at multiple levels;
 - stay compatible with the `.omm` architecture-documentation format used by oh-my-mermaid;
-- render diagrams locally with pele instead of relying on a remote rendering service.
+- render diagrams locally with Pele instead of relying on a remote rendering service.
 
 Because the implementation is not present yet, this README distinguishes the stated direction from functionality that already exists. It will be updated as concrete behavior lands in the repository.
 
@@ -20,8 +20,14 @@ These are design goals inferred from the project description, not currently impl
 
 - **AI-assisted architecture scanning** — analyze a codebase and produce architecture documentation.
 - **Multi-level diagrams** — represent both high-level structure and more detailed nested components.
-- **Local rendering** — use pele to render Mermaid-compatible diagrams locally.
+- **Local rendering** — use Pele to render Mermaid-compatible diagrams locally.
 - **`.omm` compatibility** — interoperate with architecture documentation produced in the oh-my-mermaid ecosystem.
+
+## Why local rendering with Pele
+
+Pele fits a codebase-documentation workflow because it renders Mermaid to SVG synchronously and has no runtime dependencies. Its `render()` function runs in Node.js 20 or later without a browser, and reports syntax errors with a line and column. That makes it possible to validate and render diagrams during a CLI run or build step, rather than sending source to a remote rendering service.
+
+These are properties of Pele, not features that oh-my-pele has implemented yet. See the [Pele API reference](https://pele.run/api) for `render()`, `parse()`, `PeleError`, and the browser-only `mount()`.
 
 ## Installation
 
@@ -51,12 +57,18 @@ The tracked repository currently contains only:
 
 There are no source, test, example, or configuration directories yet.
 
-## Related projects
+## Ecosystem and prior art
 
-- [pele](https://github.com/obsidianmd/pele) — a Mermaid-to-SVG renderer. oh-my-pele names pele as its intended local rendering engine.
-- [oh-my-mermaid](https://github.com/oh-my-mermaid/oh-my-mermaid) — the project behind the `.omm` architecture-documentation format and related AI-assisted diagram workflow.
+These projects are relevant when evaluating or implementing oh-my-pele. They are independent projects; listing them does not imply affiliation or endorsement.
 
-oh-my-pele is an independent project and is not an official Obsidian project.
+| Project | Relationship |
+| --- | --- |
+| [pele](https://github.com/obsidianmd/pele) | The intended local Mermaid-to-SVG rendering engine. |
+| [awesome-pele](https://github.com/tboydar/awesome-pele) | Curated list of Pele tools, coding-agent skills, CLIs, and integrations. |
+| [oh-my-mermaid](https://github.com/oh-my-mermaid/oh-my-mermaid) | The project behind the `.omm` architecture-documentation format and related AI-assisted diagram workflow. |
+| [pele-skill](https://github.com/jpmanson/pele-skill) | Agent skill that renders Mermaid to SVG with Pele in Node.js; useful prior art for a coding-tool integration. |
+| [Pele Board](https://github.com/ossianravn/pele-agent-plugin) | Live diagram board for Claude Code and Codex; adjacent workflow for showing agent-produced architecture diagrams. |
+| [diagramist](https://github.com/beshoysabri/diagramist) | CLI and VS Code checker that validates diagrams with Mermaid.js and Pele; relevant to a future validation step. |
 
 ## FAQ
 
@@ -66,7 +78,7 @@ No. The repository is an initial scaffold without implementation code or a publi
 
 ### Is oh-my-pele affiliated with Obsidian?
 
-No. The project description explicitly states that it is not an official Obsidian project. It intends to use pele, which is maintained in the `obsidianmd` GitHub organization.
+No. The project description explicitly states that it is not an official Obsidian project. It intends to use Pele, which is maintained in the `obsidianmd` GitHub organization.
 
 ### Does oh-my-pele replace oh-my-mermaid?
 
@@ -75,6 +87,10 @@ No. The stated goal is compatibility with `.omm`, not replacement of oh-my-merma
 ### Where are the configuration examples?
 
 No configuration format exists yet. Configuration examples should be added after the implementation defines real, testable options.
+
+### Can oh-my-pele render diagrams without a browser?
+
+That is the stated direction: use Pele's synchronous `render()` in a local Node.js process. No such integration exists in this repository yet.
 
 ## License
 
