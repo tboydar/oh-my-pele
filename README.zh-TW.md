@@ -1,8 +1,10 @@
 # oh-my-pele
 
-以 AI 掃描你的程式碼庫，產生多層次架構圖，並以 [Pele](https://pele.run/) 在本機渲染。相容於 `.omm`（[oh-my-mermaid](https://github.com/oh-my-mermaid/oh-my-mermaid)）。本專案不是 Obsidian 官方專案。
+一份架構圖工具的設計提案，規劃用 [Pele](https://pele.run/) 在本機產生多層次圖表，並支援 [`.omm` 格式](https://github.com/oh-my-mermaid/oh-my-mermaid)。這是獨立的社群專案。
 
 > **專案狀態：** 早期雛形。本儲存庫目前只有文件；尚未發布實作、套件、CLI 或公開 API。
+
+**資料處理範圍**　本機渲染只涵蓋最後的繪圖步驟。將原始碼交給 AI 服務前，請先確認掃描範圍與模型執行位置。分享圖表前請移除憑證、客戶資料和內部主機名稱。
 
 ## 總覽
 

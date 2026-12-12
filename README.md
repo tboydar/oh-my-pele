@@ -2,9 +2,11 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-AI-scanned, multi-level architecture diagrams for your codebase, rendered locally with [Pele](https://pele.run/). Compatible with `.omm` ([oh-my-mermaid](https://github.com/oh-my-mermaid/oh-my-mermaid)). Not an official Obsidian project.
+A proposal for multi-level codebase diagrams with local [Pele](https://pele.run/) rendering and planned [`.omm` support](https://github.com/oh-my-mermaid/oh-my-mermaid). Independent of Obsidian.
 
 > **Project status:** early scaffold. This repository currently contains documentation only; no implementation, package, CLI, or public API has been published yet.
+
+**Data handling under the proposed design** — Rendering a diagram locally only covers the final step. Before sending code to an AI service, review what the scanner can read and where the model runs. Omit credentials, customer data and private hostnames from shared diagrams.
 
 ## Overview
 
