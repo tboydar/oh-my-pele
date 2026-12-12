@@ -33,6 +33,17 @@ Pele fits a codebase-documentation workflow because it renders Mermaid to SVG sy
 
 These are properties of Pele, not features that oh-my-pele has implemented yet. See the [Pele API reference](https://pele.run/api) for `render()`, `parse()`, `PeleError`, and the browser-only `mount()`.
 
+## Design exercise: trace one order across two views
+
+Consider a small bookshop. The [C4 diagram guide](https://c4model.com/diagrams) separates a system’s surroundings from the containers inside it. Use the two questions below as a paper test for the proposed viewer.
+
+| Question | What a useful view would show |
+| --- | --- |
+| Who receives an order? | A reader submits an order to the bookshop. The shop asks an external payment service to authorize payment. |
+| Which part records the order? | Inside the shop, the web application calls the orders API. The API records the order in the database and contacts the same payment service. |
+
+A reviewer should be able to move between views and point to the same reader, bookshop boundary and payment service. A payment service that moves inside the shop on zoom would change the architecture being described. This is a proposed acceptance test for the viewer, independent of the eventual `.omm` syntax.
+
 ## Installation
 
 There is no installable release yet. The repository does not currently include a package manifest, executable, or installation instructions that can be verified.
